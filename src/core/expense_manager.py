@@ -167,8 +167,19 @@ class ExpenseManager:
         if df.empty:
             return pd.DataFrame()
         
+        # Map user-friendly period names to pandas frequency codes
+        period_map = {
+            'day': 'D',
+            'week': 'W',
+            'month': 'M',
+            'quarter': 'Q',
+            'year': 'Y'
+        }
+        
+        pandas_freq = period_map.get(period.lower(), 'M')  # Default to monthly
+        
         df = df.copy()
-        df['period'] = df['date'].dt.to_period(period)
+        df['period'] = df['date'].dt.to_period(pandas_freq)
         
         grouped = df.groupby('period').agg({
             'amount': ['sum', 'count', 'mean'],
