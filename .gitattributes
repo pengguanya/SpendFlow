@@ -1,0 +1,3 @@
+*.csv linguist-detectable=true
+*.pdf linguist-detectable=false
+
